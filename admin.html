@@ -556,9 +556,9 @@
         <h1>Plans &amp; Payment Accounts</h1>
         <p class="d">Changes saved here update the Pricing and Checkout pages in the main app immediately.</p>
 
-        <div class="card" id="template-handler-card">
+        <div class="card" id="template-controller-card">
           <div class="top">
-            <h2 style="margin:0">Template Handler</h2>
+            <h2 style="margin:0">Template Controller</h2>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn o" id="reset-plans" type="button">Undo Changes</button>
               <button class="btn primary" id="save-plans" type="button">Save Templates</button>
@@ -566,6 +566,10 @@
           </div>
           <p class="d" style="margin-top:6px">Manage customer card templates: upload new templates, run quality checks, inspect active customer templates, and delete templates.</p>
           <div class="g2" style="margin-top:12px">
+            <div><label>Default Customer Template</label><select id="tc-default-id"><option value="1">1. Classic Mint (No White Halo)</option><option value="2">2. Bright Warm Glow (White Halo)</option></select></div>
+            <div><label>Controller Status</label><input id="tc-status-label" value="Active · Space FAN/FIN Enabled" readonly></div>
+          </div>
+          <div class="g2" style="margin-top:10px">
             <div><label>Template Name</label><input id="th-name" placeholder="e.g., Classic Mint Custom"></div>
             <div><label>Template Tag / Note</label><input id="th-tag" placeholder="e.g., Clean layout · High contrast"></div>
           </div>
@@ -792,7 +796,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="fayda-bridge.js?v=125"></script>
-  <script src="admin.js?v=125"></script>
+  <script src="fayda-bridge.js?v=127"></script>
+  <script src="admin.js?v=127"></script>
 </body>
 </html>

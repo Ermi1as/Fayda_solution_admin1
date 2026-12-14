@@ -663,9 +663,30 @@
     });
   }
 
+  if (Q("#tc-default-id")) {
+    try {
+      const savedDef = Number(localStorage.getItem("default_tpl_id") || localStorage.getItem("tpl") || 1) || 1;
+      Q("#tc-default-id").value = String(savedDef);
+    } catch (_) {}
+    Q("#tc-default-id").onchange = e => {
+      const val = Number(e.target.value) || 1;
+      try {
+        localStorage.setItem("default_tpl_id", String(val));
+        localStorage.setItem("tpl", String(val));
+      } catch (_) {}
+      toast(`Default customer template set to #${val}`, "ok");
+    };
+  }
   Q("#save-plans").onclick = () => {
+    if (Q("#tc-default-id")) {
+      const val = Number(Q("#tc-default-id").value) || 1;
+      try {
+        localStorage.setItem("default_tpl_id", String(val));
+        localStorage.setItem("tpl", String(val));
+      } catch (_) {}
+    }
     renderTemplateHandlerEditor();
-    toast("Templates saved for customer application", "ok");
+    toast("Template Controller settings saved", "ok");
   };
   if (Q("#reset-plans")) {
     Q("#reset-plans").onclick = () => {
