@@ -1,0 +1,4 @@
+1. Supabase > SQL Editor: paste and run schema.sql (once). Same file as in the customer zip.
+2. Upload admin.html, admin.js and fayda-bridge.js to the admin site.
+Admin login: ermiasfirew1@gmail.com / admin123
+Change the password: update public.fayda_secrets set value = extensions.crypt('NEW PASSWORD', extensions.gen_salt('bf', 8)) where key = 'admin_hash';
